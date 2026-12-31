@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vimi Wang | I find where people get stuck, then build the solution.</title>
+<meta name="description" content="Davidson '27, founder of Play It Now, and creator. Looking for an early-career product, business operations or growth role on the West Coast from summer 2027.">
+<link rel="canonical" href="https://vimiwang0.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- What LinkedIn shows when someone shares the link -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vimiwang0.github.io/">
+<meta property="og:title" content="Vimi Wang | I find where people get stuck, then build the solution.">
+<meta property="og:description" content="Founder, creator and Davidson senior. Thank you for stopping by, I'd love to chat!">
+<meta property="og:image" content="https://vimiwang0.github.io/images/linkedin-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Vimi Wang playing a grand piano, next to the words: I find where people get stuck, then build the solution.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Bricolage"; src: url("fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+/* Colors: change them here and the whole site follows */
+:root {
+  --page: #FFFCFA;      /* background */
+  --ink: #261C20;       /* text and main button */
+  --soft-ink: #65545B;  /* quieter text */
+  --pink: #F5DEE3;      /* the only light pink: every pink background */
+  --rose: #8C3B56;      /* the only dark pink: every pink word */
+  --line: #E8DEDF;
+  --gap: clamp(20px, 5vw, 64px);
+  --section: clamp(48px, 5.6vw, 76px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 "Bricolage", system-ui, sans-serif;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); font-weight: 700; }
+p { text-wrap: pretty; }
+a { color: var(--rose); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: var(--gap); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; background: var(--ink); color: var(--page); padding: 10px 16px; z-index: 5; }
+
+/* Buttons */
+.nobr { white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+.button {
+  display: inline-flex; align-items: center; min-height: 48px;
+  padding: 10px 22px; border-radius: 8px; border: 1.5px solid var(--ink);
+  background: none; color: var(--ink); font: inherit; font-weight: 600;
+  text-decoration: none; cursor: pointer; transition: background .15s, color .15s;
+}
+.button:hover { background: var(--ink); color: var(--page); }
+.button.main { background: var(--ink); color: var(--page); }
+.button.main:hover { background: var(--rose); border-color: var(--rose); }
+
+/* Top menu */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 8px; }
+.bar { position: sticky; top: 0; z-index: 4; background: var(--page); border-bottom: 1px solid var(--line); }
+.top a { color: var(--ink); text-decoration: none; }
+.top a:hover { color: var(--rose); }
+.top .name { font-weight: 700; font-size: 1.25rem; letter-spacing: -.01em; }
+.top ul { display: flex; gap: 4px; font-size: 1rem; }
+.top li a { display: block; white-space: nowrap; padding: 9px 14px; border-radius: 10px; }
+.top li a[aria-current] { background: var(--pink); color: var(--ink); font-weight: 600; }
+
+/* First look */
+.first { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(24px, 3vw, 40px) clamp(32px, 3.4vw, 46px); }
+.first h1 { font-size: clamp(1.95rem, 3.5vw, 2.9rem); font-weight: 700; line-height: 1.1; letter-spacing: -.014em; }
+.first h1 em, .number { font-style: normal; color: var(--rose); }
+.first .hello { font-size: clamp(1.1rem, 1.5vw, 1.25rem); margin-bottom: 12px; }
+.first .hello b { font-weight: 700; }
+.first .role { margin-top: 18px; max-width: 30em; color: var(--soft-ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.first img { width: 100%; aspect-ratio: 1/1.14; object-fit: cover; object-position: 50% 22%; border-radius: 10px; }
+
+/* Things I've built: the photo dips into a pink band, and the two cards float over its lower edge */
+.stage { position: relative; }
+.stage::before { content: ""; position: absolute; inset: 0 0 auto; height: 330px; background: var(--pink); }
+.stage > * { position: relative; }
+.first img { position: relative; z-index: 1; align-self: end; margin-bottom: -108px; box-shadow: 0 24px 48px -20px rgba(38, 28, 32, .45); }
+.built { padding-block: clamp(56px, 6vw, 80px) 0; }
+.card { background: var(--page); border-radius: 12px; padding: clamp(22px, 2.6vw, 34px); box-shadow: 0 1px 2px rgba(38, 28, 32, .06), 0 22px 44px -22px rgba(38, 28, 32, .32); }
+.lead, .more { display: grid; gap: clamp(28px, 4vw, 56px); margin-top: 26px; }
+.lead { grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.4vw, 32px); }
+.more { grid-template-columns: repeat(3, 1fr); margin-top: 40px; }
+.built h3 { font-size: 1.25rem; font-weight: 700; }
+.number { font-size: clamp(2.2rem, 3.8vw, 3rem); line-height: 1; font-weight: 700; letter-spacing: -.015em; margin-top: 8px; }
+.label { color: var(--soft-ink); margin-top: 4px; }
+.label + p, .lead p + p:not(.number, .label) { margin-top: 10px; }
+
+.counts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; }
+.counts a { display: inline-block; padding-block: 4px; }
+.counts b { color: var(--ink); }
+.lead p.asof { color: var(--soft-ink); font-size: .95rem; margin-top: 2px; }
+#watch { margin-top: 14px; }
+.player { border: 0; border-radius: 10px; padding: 16px; background: var(--ink); width: min(412px, 94vw); }
+.player::backdrop { background: rgba(43, 32, 36, .75); }
+.player iframe { display: block; width: 100%; height: min(690px, 74vh); background: #fff; border: 0; border-radius: 10px; }
+.player .button { border-color: var(--page); color: var(--page); margin-top: 12px; }
+.player .button:hover { background: var(--page); color: var(--ink); }
+
+.fold summary { list-style: none; pointer-events: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary + p { margin-top: 10px; }
+
+/* Quick facts */
+.facts { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 10px 24px; margin-top: 28px; padding-block: 18px; border-block: 1px solid var(--line); font-weight: 650; font-size: 1.05rem; letter-spacing: -.01em; }
+
+/* Where I've worked */
+.work { padding-block: var(--section) 0; }
+.work ol { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 56px); }
+.work h3 { font-size: 1.2rem; line-height: 1.15; }
+.work .when { color: var(--soft-ink); font-size: 1rem; margin-block: 4px 8px; }
+
+/* My story so far */
+.life { padding-block: var(--section) 0; }
+.life .cols { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.life img { border-radius: 10px; width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: 38% 50%; }
+.life dl { margin-top: 20px; display: grid; grid-template-columns: 7rem 1fr; gap: 12px 16px; }
+.life dt { font-weight: 700; color: var(--rose); }
+
+/* Off the clock, and What's next for me */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); padding-block: var(--section); }
+.pair p { margin-top: 12px; }
+
+/* Contact */
+.chat { background: var(--pink); --line: #DCC0C7; }
+.contact { padding-block: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+.reasons h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.reasons details { border-top: 1px solid var(--line); }
+.reasons details:last-child { border-bottom: 1px solid var(--line); }
+.reasons summary { padding-block: 13px; font-weight: 650; font-size: 1.1rem; cursor: pointer; }
+.reasons summary:hover, .reasons [open] summary { color: var(--rose); }
+.reasons details p { margin-bottom: 12px; }
+.reasons details .button { margin-bottom: 18px; }
+.contact .line { font-size: 1.15rem; margin-top: 8px; max-width: 28em; }
+.contact .email { display: inline-block; margin-top: 16px; font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.1; overflow-wrap: anywhere; }
+
+/* Piano keys along the bottom */
+.keys { height: 64px; border-top: 1.5px solid var(--ink); position: relative; background: repeating-linear-gradient(90deg, #fff 0 46.5px, var(--ink) 46.5px 48px); }
+.keys::before {
+  content: ""; position: absolute; inset: 0 0 26px 0;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 34px, var(--ink) 34px 60px, transparent 60px 82px, var(--ink) 82px 108px, transparent 108px 178px, var(--ink) 178px 204px, transparent 204px 226px, var(--ink) 226px 252px, transparent 252px 274px, var(--ink) 274px 300px, transparent 300px 336px);
+}
+
+/* Gentle movement, only where supported and wanted */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes rise { from { transform: translateY(36px); } to { transform: none; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* Tablets and phones */
+@media (max-width: 860px) {
+  .work ol, .more, .pair, .contact { grid-template-columns: 1fr; }
+  .work ol, .more { gap: 20px; }
+  .facts { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+}
+@media (max-width: 640px) {
+  .top .last { display: none; }
+  .top li a { padding: 9px 9px; font-size: .95rem; }
+  .first, .lead, .life .cols { grid-template-columns: 1fr; }
+  .first img { aspect-ratio: 5/4; margin-bottom: -76px; }
+  .built { padding-top: 82px; }
+  .stage::before { height: 300px; }
+  .life img { aspect-ratio: 3/2; object-position: 50% 45%; }
+  .life dl { grid-template-columns: 5.6rem 1fr; gap: 10px 12px; }
+  .facts { font-size: 1rem; }
+  .button { padding-inline: 18px; }
+  .more, .work ol { gap: 0; }
+  .more { padding-top: 0; border-top: 0; margin-top: 22px; }
+  .work ol { margin-top: 14px; }
+  .fold { border-top: 1px solid var(--line); padding-block: 12px; }
+  .work li:last-child .fold { border-bottom: 1px solid var(--line); }
+  .fold summary { pointer-events: auto; cursor: pointer; position: relative; padding-right: 36px; }
+  .fold summary::after { content: "+"; position: absolute; right: 4px; top: 50%; translate: 0 -50%; font-size: 1.7rem; line-height: 1; color: var(--rose); }
+  .fold[open] summary::after { content: "\2212"; }
+  .fold .label, .fold .when { margin-block: 2px 0; }
+  .facts { margin-top: 0; }
+}
+@media (max-width: 370px) { .top .name { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+ <div class="wrap top">
+  <a class="name" href="#main">Vimi<span class="last"> Wang</span></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#built">Projects</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#contact">Let's chat</a></li>
+    </ul>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. FIRST LOOK -->
+  <section class="wrap first">
+    <div>
+      <p class="hello">Hi, I'm <b>Vimi Wang</b>.</p>
+      <h1>I find where people get stuck, then <em>build the solution.</em></h1>
+      <p class="role">Davidson '27, Economics and Political Science.<br>Founder of Play It Now.</p>
+      <div class="actions">
+        <a class="button main" href="#contact">Let's chat</a>
+        <a class="button" href="#built">See what I've built</a>
+        <a class="button" href="resume.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+    <img src="images/vimi-piano-1100.jpg" srcset="images/vimi-piano-600.jpg 600w, images/vimi-piano-1100.jpg 1100w" sizes="(max-width: 860px) 90vw, 450px" width="1100" height="1375" alt="Vimi in a blue dress playing a grand piano on stage" fetchpriority="high">
+  </section>
+
+  <!-- 2. THINGS I'VE BUILT -->
+  <div class="stage">
+  <section class="wrap built" id="built">
+    <h2>Things I've built</h2>
+
+    <div class="lead">
+      <article class="card">
+        <h3>Play It Now</h3>
+        <p class="number">$3,910</p>
+        <p class="label">won from the Avinger Impact Fund</p>
+        <p>Piano for beginners who want to play songs they love, no sheet music first. 5 customers have bought the digital product, 3 more students learn with me in person, and I'm expanding it with AI coding tools.</p>
+        <p>In my first test lesson, a student with zero experience learned half the chorus of Drake's "Passionfruit" in about an hour.</p>
+      </article>
+      <article class="card">
+        <h3>Vimi &amp; Rika</h3>
+        <p class="number">12M+</p>
+        <p class="label">views on videos I make with my sister</p>
+        <p>1,000+ piano and dance videos and <span id="total">77K+</span> followers. I'm obsessed with what makes fans share a video with a friend.</p>
+        <p>TikTok selected our REDRED piano tutorial to license for its 2026 <span class="nobr">end-of-year</span> campaign.</p>
+        <!-- LIVE NUMBERS come from stats.json, updated daily. The ones typed here are a backup. -->
+        <ul class="counts">
+          <li><a href="https://www.instagram.com/vimi.rika/" target="_blank" rel="noopener"><b data-count="instagram">42.6K</b> Instagram<span class="sr"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.tiktok.com/@vimi_rika" target="_blank" rel="noopener"><b data-count="tiktok">24.2K</b> TikTok<span class="sr"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.youtube.com/@VimiandRika" target="_blank" rel="noopener"><b data-count="youtube">10.7K</b> YouTube<span class="sr"> (opens in a new tab)</span></a></li>
+        </ul>
+        <p class="asof" id="asof">Followers as of December 31, 2026</p>
+        <button type="button" class="button" id="watch" hidden>Watch the REDRED tutorial</button>
+      </article>
+    </div>
+
+    <div class="more">
+      <details class="fold" open>
+        <summary><h3>Union Board Major Events</h3><p class="label">$105,000 budget</p></summary>
+        <p>I chair campus-wide events at Davidson: semi-formal, Winterfest and the concert.</p>
+      </details>
+      <details class="fold" open>
+        <summary><h3>Orbit</h3><p class="label">Built with Claude Code and Codex</p></summary>
+        <p>A web app I'm building to speed up job applications, including my own.</p>
+      </details>
+      <details class="fold" open>
+        <summary><h3>Vimi Sees the World</h3><p class="label">10,000+ subscribers</p></summary>
+        <p>The WeChat blog I started at 11 to teach English to kids in China through stories.</p>
+      </details>
+    </div>
+
+    <!-- 3. QUICK FACTS -->
+    <ul class="facts" aria-label="Quick facts">
+      <li>3.80 GPA</li>
+      <li>Fluent Mandarin</li>
+      <li>Grew up in China and the US</li>
+      <li>15 years of piano</li>
+      <li>Concerto competition winner</li>
+    </ul>
+  </section>
+  </div>
+
+  <!-- 4. WHERE I'VE WORKED -->
+  <section class="wrap work" id="work">
+    <h2>Where I've worked</h2>
+    <ol>
+      <li><details class="fold" open>
+        <summary><h3>The Carter Center</h3><p class="when">China Focus Intern, summer 2026</p></summary>
+        <p>Interviewed six scholars on U.S.–China relations and published articles for the U.S.–China Perception Monitor, growing it to 600 subscribers within 30 days.</p>
+      </details></li>
+      <li><details class="fold" open>
+        <summary><h3>Taiwan Center for Security Studies</h3><p class="when">Summer Intern in Taipei, 2025</p></summary>
+        <p>Wrote articles on Taiwan's security, and made short videos, LinkedIn posts and a podcast about civil defense.</p>
+      </details></li>
+      <li><details class="fold" open>
+        <summary><h3>Public Democracy</h3><p class="when">Digital Communications Intern, summer 2024</p></summary>
+        <p>Launched 50+ Google Ads, 20+ email campaigns and 10+ websites. One set of ads drew 4K clicks within a week.</p>
+      </details></li>
+    </ol>
+  </section>
+
+  <!-- 5. MY STORY SO FAR -->
+  <section class="wrap life" id="story">
+    <div class="cols">
+      <img class="rise" src="images/vimi-stage-1500.jpg" srcset="images/vimi-stage-800.jpg 800w, images/vimi-stage-1500.jpg 1500w" sizes="(max-width: 860px) 135vw, 780px" width="1500" height="997" loading="lazy" alt="Vimi from behind in a pink dress, playing a grand piano beside a cellist">
+      <div>
+        <h2>My story so far</h2>
+        <dl>
+          <dt>Age 11</dt>
+          <dd>Started a WeChat blog.</dd>
+          <dt>2018</dt>
+          <dd>Gave 120+ podcast storytelling lessons.</dd>
+          <dt>High school</dt>
+          <dd>Taught taekwondo to students ages 5 to 60.</dd>
+          <dt>Davidson</dt>
+          <dd>Won the concerto competition with Rachmaninoff's Piano Concerto No. 2, studied at the Stockholm School of Economics, became a Union Board chair and founded Play It Now.</dd>
+          <dt>Now</dt>
+          <dd>Building with AI coding tools. Graduating May 2027.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap pair">
+    <!-- 6. OFF THE CLOCK -->
+    <section>
+      <h2>Off the clock</h2>
+      <p>Ask my closest friends about me and <span class="nobr">K-pop</span> comes up first. I'm a huge fan, especially of ENHYPEN and Heeseung.</p>
+    </section>
+
+    <!-- 7. WHAT'S NEXT FOR ME -->
+    <section>
+      <h2>What's next for me</h2>
+      <p>I'm hoping to start my career in product, business operations and strategy, or growth on the West Coast in summer 2027.</p>
+      <p>I'd love to learn from a small team, work closely with customers, and help take a problem from discovery to launch.</p>
+    </section>
+  </div>
+
+  <!-- 8. CONTACT -->
+  <div class="chat">
+  <section class="wrap contact" id="contact">
+    <div>
+      <h2>I'd love to chat!</h2>
+      <p class="line">Thank you for stopping by. Whether you have a role in mind, some advice, or just want to say hello, I'd be so happy to hear from you.</p>
+      <a class="email" href="mailto:viwang1@davidson.edu">viwang1@davidson.edu</a>
+      <div class="actions">
+        <a class="button" href="https://www.linkedin.com/in/vimiwang" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+        <button class="button" type="button" id="copy" hidden>Copy email</button>
+        <a class="button" href="resume.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+    <div class="reasons">
+      <h3>What brings you here?</h3>
+      <details name="reason" open>
+        <summary>You're hiring</summary>
+        <p>I'd love to learn more about your team and the role. Thank you for thinking of me!</p>
+        <a class="button main" href="mailto:viwang1@davidson.edu?subject=A%20role%20you%20might%20like&amp;body=Hi%20Vimi%2C%0A%0ACompany%20and%20role%3A%0ALink%2C%20if%20there%20is%20one%3A%0A">Share a role with me</a>
+      </details>
+      <details name="reason">
+        <summary>You'd like to chat</summary>
+        <p>I'd love that! I'm happy to work around your schedule.</p>
+        <a class="button main" href="mailto:viwang1@davidson.edu?subject=Let%27s%20chat&amp;body=Hi%20Vimi%2C%0A%0AI%27d%20love%20to%20chat%20about%3A%0A">Let's find a time</a>
+      </details>
+      <details name="reason">
+        <summary>You're just saying hi</summary>
+        <p>Hello! I'd love to hear what you're working on, or which song I should learn next.</p>
+        <a class="button main" href="https://www.linkedin.com/in/vimiwang" target="_blank" rel="noopener">Connect on LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+      </details>
+    </div>
+  </section>
+  </div>
+</main>
+
+<dialog class="player" id="player" aria-label="Vimi's piano tutorial: REDRED by CORTIS">
+  <div id="screen"></div>
+  <button type="button" class="button" id="close">Close video</button>
+</dialog>
+
+<div class="keys" aria-hidden="true"></div>
+
+<script>
+// Menu: highlight the section on screen
+const links = [...document.querySelectorAll('.top li a')];
+const spots = links.map(a => document.querySelector(a.hash));
+function mark() {
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 80;
+  let now = -1;
+  spots.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight * .4) now = i; });
+  if (atEnd) now = spots.length - 1;
+  links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+addEventListener('scroll', mark, { passive: true });
+addEventListener('resize', mark);
+mark();
+
+// Follower counts from stats.json. If it can't load, the numbers typed in the page stay.
+fetch('stats.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()).then(stats => {
+  const names = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
+  const keys = Object.keys(names);
+  const short = n => n >= 1e6 ? Math.floor(n / 1e5) / 10 + 'M' : n >= 1000 ? Math.floor(n / 100) / 10 + 'K' : String(n);
+  const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  if (!keys.every(k => stats[k].followers > 0 && stats[k].checked)) return;
+  keys.forEach(k => { document.querySelector(`[data-count=${k}]`).textContent = short(stats[k].followers); });
+  const total = keys.reduce((sum, k) => sum + stats[k].followers, 0);
+  document.getElementById('total').textContent = Math.floor(total / 1000) + 'K+';
+  const newest = keys.map(k => stats[k].checked).sort().at(-1);
+  const older = keys.filter(k => stats[k].checked !== newest).map(k => `${names[k]}: ${day(stats[k].checked)}`);
+  document.getElementById('asof').textContent = `Followers as of ${day(newest)}` + (older.length ? ` (${older.join(', ')})` : '');
+}).catch(() => {});
+
+// Phones: fold the smaller projects and jobs into rows you tap to open
+const folds = [...document.querySelectorAll('.fold')];
+const phone = matchMedia('(max-width: 640px)');
+function fold() {
+  folds.forEach(f => { f.open = !phone.matches; f.firstElementChild.tabIndex = phone.matches ? 0 : -1; });
+}
+phone.addEventListener('change', fold);
+fold();
+
+// Featured video: to change it, replace the web address below. Nothing loads from Instagram until someone clicks.
+const watch = document.getElementById('watch');
+const player = document.getElementById('player');
+const screenBox = document.getElementById('screen');
+if (player.showModal) {
+  watch.hidden = false;
+  watch.addEventListener('click', () => {
+    screenBox.innerHTML = '<iframe title="Vimi\'s piano tutorial: REDRED by CORTIS, on Instagram" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.instagram.com/reel/DYv-2IUgHuA/embed/"></iframe>';
+    player.showModal();
+  });
+  document.getElementById('close').addEventListener('click', () => player.close());
+  player.addEventListener('click', e => { if (e.target === player) player.close(); });
+  player.addEventListener('close', () => { screenBox.innerHTML = ''; });
+}
+
+// Copy email button (only shown when the browser supports it)
+const copy = document.getElementById('copy');
+if (navigator.clipboard) {
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('viwang1@davidson.edu');
+      copy.textContent = 'Email copied';
+    } catch {
+      copy.textContent = "Couldn't copy";
+    }
+    setTimeout(() => { copy.textContent = 'Copy email'; }, 2500);
+  });
+}
+</script>
+</body>
+</html>
