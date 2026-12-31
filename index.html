@@ -123,11 +123,17 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 /* Quick facts */
 .facts { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 10px 24px; margin-top: 28px; padding-block: 18px; border-block: 1px solid var(--line); font-weight: 650; font-size: 1.05rem; letter-spacing: -.01em; }
 
-/* Where I've worked */
+/* Where I've worked: three raised cards stepping down, each over its own pink panel */
 .work { padding-block: var(--section) 0; }
-.work ol { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 56px); }
-.work h3 { font-size: 1.2rem; line-height: 1.15; }
-.work .when { color: var(--soft-ink); font-size: 1rem; margin-block: 4px 8px; }
+.work ol { position: relative; margin-top: 24px; padding-bottom: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(30px, 3.2vw, 42px); align-items: start; }
+.work li { position: relative; }
+.work li::before { content: ""; position: absolute; inset: 18px -16px -18px 18px; background: var(--pink); border-radius: 12px; }
+.work li:nth-child(2) { margin-top: 34px; }
+.work li:nth-child(3) { margin-top: 68px; }
+.work .fold { position: relative; background: var(--page); border-radius: 12px; padding: clamp(20px, 2.2vw, 28px); box-shadow: 0 0 0 1px var(--line), 0 4px 14px rgba(38, 28, 32, .06), 0 22px 44px -22px rgba(38, 28, 32, .32); }
+.work .year { color: var(--rose); font-size: clamp(1.4rem, 2.1vw, 1.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -.012em; margin-bottom: 12px; }
+.work h3 { font-size: 1.2rem; line-height: 1.2; }
+.work .when { color: var(--soft-ink); font-size: 1rem; margin-top: 4px; }
 
 /* My story so far */
 .life { padding-block: var(--section) 0; }
@@ -176,7 +182,10 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 /* Tablets and phones */
 @media (max-width: 860px) {
   .work ol, .more, .pair, .contact { grid-template-columns: 1fr; }
-  .work ol, .more { gap: 20px; }
+  .more { gap: 20px; }
+  .work ol { gap: 28px; padding-bottom: 12px; }
+  .work li::before { inset: 12px -10px -12px 12px; }
+  .work li:nth-child(n) { margin-top: 0; }
   .facts { grid-template-columns: 1fr 1fr; justify-content: stretch; }
 }
 @media (max-width: 640px) {
@@ -190,11 +199,12 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
   .life dl { grid-template-columns: 5.6rem 1fr; gap: 10px 12px; }
   .facts { font-size: 1rem; }
   .button { padding-inline: 18px; }
-  .more, .work ol { gap: 0; }
+  .more { gap: 0; }
   .more { padding-top: 0; border-top: 0; margin-top: 22px; }
-  .work ol { margin-top: 14px; }
-  .fold { border-top: 1px solid var(--line); padding-block: 12px; }
-  .work li:last-child .fold { border-bottom: 1px solid var(--line); }
+  .work ol { margin-top: 16px; }
+  .more .fold { border-top: 1px solid var(--line); padding-block: 12px; }
+  .work .fold { padding: 16px 18px; }
+  .work .year { font-size: 1.15rem; margin-bottom: 4px; }
   .fold summary { pointer-events: auto; cursor: pointer; position: relative; padding-right: 36px; }
   .fold summary::after { content: "+"; position: absolute; right: 4px; top: 50%; translate: 0 -50%; font-size: 1.7rem; line-height: 1; color: var(--rose); }
   .fold[open] summary::after { content: "\2212"; }
@@ -298,16 +308,16 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
   <section class="wrap work" id="work">
     <h2>Where I've worked</h2>
     <ol>
-      <li><details class="fold" open>
-        <summary><h3>The Carter Center</h3><p class="when">China Focus Intern, summer 2026</p></summary>
+      <li class="rise"><details class="fold" open>
+        <summary><p class="year">Summer 2026</p><h3>The Carter Center</h3><p class="when">China Focus Intern in Atlanta</p></summary>
         <p>Interviewed six scholars on U.S.–China relations and published articles for the U.S.–China Perception Monitor, growing it to 600 subscribers within 30 days.</p>
       </details></li>
-      <li><details class="fold" open>
-        <summary><h3>Taiwan Center for Security Studies</h3><p class="when">Summer Intern in Taipei, 2025</p></summary>
+      <li class="rise"><details class="fold" open>
+        <summary><p class="year">Summer 2025</p><h3>Taiwan Center for Security Studies</h3><p class="when">Intern in Taipei</p></summary>
         <p>Wrote articles on Taiwan's security, and made short videos, LinkedIn posts and a podcast about civil defense.</p>
       </details></li>
-      <li><details class="fold" open>
-        <summary><h3>Public Democracy</h3><p class="when">Digital Communications Intern, summer 2024</p></summary>
+      <li class="rise"><details class="fold" open>
+        <summary><p class="year">Summer 2024</p><h3>Public Democracy</h3><p class="when">Digital Communications Intern, remote</p></summary>
         <p>Launched 50+ Google Ads, 20+ email campaigns and 10+ websites. One set of ads drew 4K clicks within a week.</p>
       </details></li>
     </ol>
